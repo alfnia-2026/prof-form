@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج تقييم وتطوير قطاعات الألومنيوم — السيد أصيل الزوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0047AB;
+      --primary-dark: #003380;
+      --primary-light: #EFF6FF;
+      --accent: #0EA5E9;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: #F1F5F9;
+      color: var(--slate-900);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    /* Header */
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      border-bottom: 4px solid var(--primary);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+    .doc-meta .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #BFDBFE;
+    }
+    .header-title {
+      text-align: center;
+      flex: 1;
+      min-width: 260px;
+    }
+    .header-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+    .header-title p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .brand {
+      text-align: left;
+      direction: ltr;
+    }
+    .brand-logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .brand-logo .al { color: #8D9499; }
+    .brand-logo .fnia { color: var(--primary); }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-outline:hover { background: var(--slate-100); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border-color: #FCA5A5; }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    /* Body */
+    .form-body { padding: 24px 28px; }
+
+    .purpose-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+      margin-bottom: 20px;
+    }
+    .purpose-box strong { color: var(--primary-dark); }
+
+    .section {
+      margin-bottom: 24px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .section-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-header span.sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: #DBEAFE;
+    }
+    .section-content { padding: 16px; background: #fff; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .full-width { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--slate-900);
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.1);
+    }
+    .field textarea { resize: vertical; min-height: 60px; }
+
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .option-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .option-item input { accent-color: var(--primary); cursor: pointer; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--slate-900);
+      font-weight: 700;
+      padding: 10px 8px;
+      border: 1px solid var(--slate-300);
+      text-align: center;
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px;
+      border: 1px solid var(--slate-300);
+      vertical-align: middle;
+    }
+    td input, td select, td textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 8px;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .legend {
+      background: var(--slate-50);
+      border: 1px dashed var(--slate-300);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      margin-bottom: 12px;
+    }
+    .note-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-right: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #92400E;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    /* Status Toast */
+    .status-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status-banner.success { display: block; background: var(--success-bg); color: var(--success); border: 1px solid #86EFAC; }
+    .status-banner.error { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #FCA5A5; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin: 0 0 12px; color: var(--primary-dark); }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    .form-footer {
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      body { padding: 8px; }
+      .form-body, .form-header, .action-bar { padding: 14px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .action-bar, .no-print { display: none !important; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="doc-meta">
+        <div class="badge">برنامج انطلاقة الفنية 4.9.90</div>
+        <div>رمز الوثيقة: SEC/ALF/2026</div>
+      </div>
+      <div class="header-title">
+        <h1>نموذج تقييم وتطوير قطاعات الألومنيوم</h1>
+        <p>مسؤول تطوير القطاعات: السيد أصيل الزوي</p>
+      </div>
+      <div class="brand">
+        <div class="brand-logo"><span class="al">AL</span><span class="fnia">FNIA</span></div>
+        <div class="brand-sub">For Aluminum Industries</div>
+      </div>
+    </div>
+
+    <!-- Action Bar (بدون أيقونة محاكاة / تعبئة تجريبية) -->
+    <div class="action-bar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-danger-outline" onclick="resetForm()">🗑️ مسح الحقول</button>
+      </div>
+      <button type="button" class="btn btn-success" id="submitBtn" onclick="submitForm()">📤 إرسال التقييم</button>
+    </div>
+
+    <!-- Form Body -->
+    <form id="profilesForm" class="form-body" onsubmit="return false;">
+      <div id="statusBanner" class="status-banner"></div>
+
+      <div class="purpose-box">
+        <strong>الهدف من النموذج:</strong> حصر الوضع الفعلي لمنظومة <strong>قطاعات الألومنيوم</strong> (التصميم، القوالب/الاسطمبات، المواصفات، جودة السطح، الملحقات/الإكسسوارات، ومواءمة السوق)، وتشخيص التحديات والمعوقات الفنية والتجارية لرفع دراسة شاملة وخطة تطوير قابلة للتنفيذ.
+      </div>
+
+      <!-- Metadata -->
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="field">
+          <label for="managerName">مسؤول تطوير القطاعات *</label>
+          <input type="text" id="managerName" name="managerName" value="أصيل الزوي" required />
+        </div>
+        <div class="field">
+          <label for="assessmentDate">تاريخ التقييم *</label>
+          <input type="date" id="assessmentDate" name="assessmentDate" required />
+        </div>
+        <div class="field">
+          <label for="quarter">الربع / الفترة المستهدفة</label>
+          <select id="quarter" name="quarter">
+            <option value="الربع الأول 2026">الربع الأول 2026</option>
+            <option value="الربع الثاني 2026">الربع الثاني 2026</option>
+            <option value="الربع الثالث 2026">الربع الثالث 2026</option>
+            <option value="الربع الرابع 2026" selected>الربع الرابع 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 01: Technical & Operational Readiness Matrix -->
+      <div class="section">
+        <div class="section-header">
+          <span>01 — تقييم الجاهزية الفنية والتطويرية لقطاعات الألومنيوم</span>
+          <span class="sub">حدد الرمز المناسب مع ذكر الملاحظة المختصرة</span>
+        </div>
+        <div class="section-content">
+          <div class="legend">
+            <strong>مفتاح الرموز:</strong> م = ممتاز / متحقق | ج = متوسط / جزئي | ض = ضعيف / غير متحقق | غ = غير معلوم
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:45%; text-align:right;">محور التقييم</th>
+                  <th style="width:18%;">التقييم</th>
+                  <th style="width:37%;">ملاحظات / فجوات مرصودة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>دقة وتحديث الرسومات الهندسية والكتالوجات الفنية (CAD / DWG / PDF).</td>
+                  <td><select name="eval_code_1"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_1" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>توافر وجاهزية القوالب (الاسطمبات) وتكاليف صيانتها ومعدلات الهالك.</td>
+                  <td><select name="eval_code_2"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_2" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>تجانس السماكات والأوزان (جم/م) ومطابقتها للمواصفات القياسية.</td>
+                  <td><select name="eval_code_3"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_3" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>توافق الإكسسوارات والملحقات والجوانات مع القطاعات الحالية.</td>
+                  <td><select name="eval_code_4"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_4" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>جودة المعالجة السطحية (الأنودة / الدهان الحراري البودرة / الخشبي).</td>
+                  <td><select name="eval_code_5"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_5" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>اختبارات العزل (المائي، الهوائي، الحراري، الصوتي) وشهادات الجودة.</td>
+                  <td><select name="eval_code_6"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_6" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+                <tr>
+                  <td>تنافسية الأسعار ومواءمة القطاعات لاحتياجات السوق والعملاء المحليين.</td>
+                  <td><select name="eval_code_7"><option value="">— اختر —</option><option value="م">م (متحقق)</option><option value="ج">ج (جزئي)</option><option value="ض">ض (غير متحقق)</option><option value="غ">غ (غير معلوم)</option></select></td>
+                  <td><input type="text" name="eval_note_7" placeholder="الملاحظة / الفجوة" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02: Problems & Challenges (Dynamic Table) -->
+      <div class="section">
+        <div class="section-header">
+          <span>02 — حصر المشاكل والتحديات الفعلية في تطوير القطاعات</span>
+          <button type="button" class="btn btn-outline no-print" style="padding:4px 10px; font-size:12px;" onclick="addProblemRow()">➕ إضافة مشكلة</button>
+        </div>
+        <div class="section-content">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%; text-align:right;">النظام / القطاع المعني</th>
+                  <th style="width:28%; text-align:right;">وصف المشكلة / التحدي</th>
+                  <th style="width:16%;">التصنيف</th>
+                  <th style="width:12%;">درجة الأثر</th>
+                  <th style="width:20%; text-align:right;">التأثير على الإنتاج أو المبيعات</th>
+                  <th class="no-print" style="width:4%;">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="problemsBody">
+                <tr>
+                  <td><input type="text" name="prob_system" placeholder="مثال: سلايدنج / اسطمبة رقم..." /></td>
+                  <td><textarea name="prob_desc" rows="2" placeholder="وصف المشكلة بدقة"></textarea></td>
+                  <td>
+                    <select name="prob_cat">
+                      <option value="">— اختر —</option>
+                      <option value="تصميم وهندسة">تصميم وهندسة</option>
+                      <option value="قوالب واسطمبات">قوالب واسطمبات</option>
+                      <option value="إنتاج وسحب">إنتاج وسحب</option>
+                      <option value="جودة ومعالجة سطحية">جودة ومعالجة سطحية</option>
+                      <option value="إكسسوارات وموردون">إكسسوارات وموردون</option>
+                      <option value="تسويق ومنافسة">تسويق ومنافسة</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select name="prob_impact">
+                      <option value="">—</option>
+                      <option value="حرج">حرج</option>
+                      <option value="متوسط">متوسط</option>
+                      <option value="منخفض">منخفض</option>
+                    </select>
+                  </td>
+                  <td><textarea name="prob_effect" rows="2" placeholder="أثر المشكلة على الأداء"></textarea></td>
+                  <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this, 'problemsBody')">✕</button></td>
+                </tr>
+                <tr>
+                  <td><input type="text" name="prob_system" placeholder="مثال: مفصلي / عزل حراري..." /></td>
+                  <td><textarea name="prob_desc" rows="2" placeholder="وصف المشكلة بدقة"></textarea></td>
+                  <td>
+                    <select name="prob_cat">
+                      <option value="">— اختر —</option>
+                      <option value="تصميم وهندسة">تصميم وهندسة</option>
+                      <option value="قوالب واسطمبات">قوالب واسطمبات</option>
+                      <option value="إنتاج وسحب">إنتاج وسحب</option>
+                      <option value="جودة ومعالجة سطحية">جودة ومعالجة سطحية</option>
+                      <option value="إكسسوارات وموردون">إكسسوارات وموردون</option>
+                      <option value="تسويق ومنافسة">تسويق ومنافسة</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select name="prob_impact">
+                      <option value="">—</option>
+                      <option value="حرج">حرج</option>
+                      <option value="متوسط">متوسط</option>
+                      <option value="منخفض">منخفض</option>
+                    </select>
+                  </td>
+                  <td><textarea name="prob_effect" rows="2" placeholder="أثر المشكلة على الأداء"></textarea></td>
+                  <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this, 'problemsBody')">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03: New Systems & Market Development -->
+      <div class="section">
+        <div class="section-header">
+          <span>03 — فرص التطوير والأنظمة الجديدة المطلوبة للسوق</span>
+          <button type="button" class="btn btn-outline no-print" style="padding:4px 10px; font-size:12px;" onclick="addProposalRow()">➕ إضافة مقترح</button>
+        </div>
+        <div class="section-content">
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:28%; text-align:right;">النظام / التطوير المقترح</th>
+                  <th style="width:26%; text-align:right;">مبرر السوق / احتياج العملاء</th>
+                  <th style="width:26%; text-align:right;">المتطلبات (قوالب / إكسسوارات / اختبارات)</th>
+                  <th style="width:16%;">الأولوية</th>
+                  <th class="no-print" style="width:4%;">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="proposalsBody">
+                <tr>
+                  <td><textarea name="prop_title" rows="2" placeholder="اسم القطاع أو النظام الجديد"></textarea></td>
+                  <td><textarea name="prop_reason" rows="2" placeholder="لماذا يحتاجه السوق؟"></textarea></td>
+                  <td><textarea name="prop_reqs" rows="2" placeholder="الاحتياجات الفنية والمالية"></textarea></td>
+                  <td>
+                    <select name="prop_priority">
+                      <option value="">— اختر —</option>
+                      <option value="عاجل (شهر)">عاجل (شهر)</option>
+                      <option value="قصير (3 أشهر)">قصير (3 أشهر)</option>
+                      <option value="متوسط (6 أشهر)">متوسط (6 أشهر)</option>
+                    </select>
+                  </td>
+                  <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this, 'proposalsBody')">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="partnerDepts">الإدارات الشريكة المطلوب التنسيق معها</label>
+              <input type="text" id="partnerDepts" name="partnerDepts" placeholder="مثال: الإنتاج، الجودة، المبيعات، المشتريات، المالية" />
+            </div>
+            <div class="field">
+              <label for="topDecisions">أهم القرارات أو الموارد المطلوبة من الإدارة العليا</label>
+              <input type="text" id="topDecisions" name="topDecisions" placeholder="مثال: اعتماد شراء قوالب جديدة / تعاقد مع مورد إكسسوارات" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--slate-300);">
+            <label>قنوات وأساليب التسويق للقطاعات الجديدة (يمكن اختيار أكثر من خيار)</label>
+            <div class="options-group">
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="كتالوجات فنية ومخططات (CAD / PDF)"> كتالوجات فنية ومخططات (CAD / PDF)</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="زيارات وعروض ميدانية للمقاولين"> زيارات وعروض ميدانية للمقاولين</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="تواصل مباشر مع المكاتب الهندسية والاستشارية"> تواصل مباشر مع المكاتب الهندسية والاستشارية</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="تقديم عينات أو نماذج تطبيقية (Mockups)"> تقديم عينات أو نماذج تطبيقية (Mockups)</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="عروض ترويجية أو حزم تسعيرية للدفعات الأولى"> عروض ترويجية أو حزم تسعيرية للدفعات الأولى</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="تسويق رقمي ومنصات مهنية"> تسويق رقمي ومنصات مهنية</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="معارض وملتقيات متخصصة"> معارض وملتقيات متخصصة</label>
+              <label class="option-item"><input type="checkbox" name="marketingChannels" value="أخرى"> أخرى</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <label>آلية التسويق والتنفيذ الرئيسية</label>
+            <div class="options-group">
+              <label class="option-item"><input type="radio" name="marketingMechanism" value="تسويق مباشر عبر فريق المبيعات"> تسويق مباشر عبر فريق المبيعات</label>
+              <label class="option-item"><input type="radio" name="marketingMechanism" value="تسويق فني هندسي يبدأ باعتماد المواصفات"> تسويق فني هندسي يبدأ باعتماد المواصفات</label>
+              <label class="option-item"><input type="radio" name="marketingMechanism" value="تسويق قائم على الشراكات والموزعين"> تسويق قائم على الشراكات والموزعين</label>
+              <label class="option-item"><input type="radio" name="marketingMechanism" value="إطلاق تدريجي مرتبط بالجاهزية الإنتاجية"> إطلاق تدريجي مرتبط بالجاهزية الإنتاجية</label>
+              <label class="option-item"><input type="radio" name="marketingMechanism" value="غير محدد بعد / يحتاج خطة"> غير محدد بعد / يحتاج خطة</label>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="field">
+              <label for="marketingLead">الجهة المسؤولة عن قيادة التسويق</label>
+              <input type="text" id="marketingLead" name="marketingLead" placeholder="مثال: تنسيق مشترك (تطوير القطاعات والمبيعات)" />
+            </div>
+            <div class="field">
+              <label for="preLaunchStep">الخطوة الأولى قبل الإطلاق التجاري</label>
+              <input type="text" id="preLaunchStep" name="preLaunchStep" placeholder="مثال: اعتماد فني، تسعير، عينات، مخزون" />
+            </div>
+            <div class="field">
+              <label for="marketingFeedback">آلية متابعة النتائج والتغذية الراجعة</label>
+              <input type="text" id="marketingFeedback" name="marketingFeedback" placeholder="كيف يُقاس قبول السوق وتعديل التسعير؟" />
+            </div>
+          </div>
+
+          <div class="note-box">
+            💡 يرجى صياغة التحديات والمقترحات بشكل واضح ومحدد (رقمي أو زمني) لضمان دقة الدراسة الشاملة.
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="form-footer">
+      ALFNIA For Aluminum Industries — نموذج تقييم وتطوير قطاعات الألومنيوم (السيد أصيل الزوي) — SEC/ALF/2026
+    </div>
+  </div>
+
+  <script>
+    const DIRECT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw_w-dXNf9eDw3iMFiYWft0w76SRZARqK6YvhSbuZoO3nFZf0BthZKTUNzMlRgJwQ5P/exec';
+    const DIRECT_EMAIL = 'mariam90mohammed90@gmail.com';
+
+    document.getElementById('assessmentDate').valueAsDate = new Date();
+
+    function showStatus(msg, type) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.className = 'status-banner ' + type;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function addProblemRow() {
+      const tbody = document.getElementById('problemsBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" name="prob_system" placeholder="النظام / القطاع المعني" /></td>
+        <td><textarea name="prob_desc" rows="2" placeholder="وصف المشكلة بدقة"></textarea></td>
+        <td>
+          <select name="prob_cat">
+            <option value="">— اختر —</option>
+            <option value="تصميم وهندسة">تصميم وهندسة</option>
+            <option value="قوالب واسطمبات">قوالب واسطمبات</option>
+            <option value="إنتاج وسحب">إنتاج وسحب</option>
+            <option value="جودة ومعالجة سطحية">جودة ومعالجة سطحية</option>
+            <option value="إكسسوارات وموردون">إكسسوارات وموردون</option>
+            <option value="تسويق ومنافسة">تسويق ومنافسة</option>
+          </select>
+        </td>
+        <td>
+          <select name="prob_impact">
+            <option value="">—</option>
+            <option value="حرج">حرج</option>
+            <option value="متوسط">متوسط</option>
+            <option value="منخفض">منخفض</option>
+          </select>
+        </td>
+        <td><textarea name="prob_effect" rows="2" placeholder="أثر المشكلة على الأداء"></textarea></td>
+        <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this, 'problemsBody')">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function addProposalRow() {
+      const tbody = document.getElementById('proposalsBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><textarea name="prop_title" rows="2" placeholder="اسم القطاع أو النظام الجديد"></textarea></td>
+        <td><textarea name="prop_reason" rows="2" placeholder="لماذا يحتاجه السوق؟"></textarea></td>
+        <td><textarea name="prop_reqs" rows="2" placeholder="الاحتياجات الفنية والمالية"></textarea></td>
+        <td>
+          <select name="prop_priority">
+            <option value="">— اختر —</option>
+            <option value="عاجل (شهر)">عاجل (شهر)</option>
+            <option value="قصير (3 أشهر)">قصير (3 أشهر)</option>
+            <option value="متوسط (6 أشهر)">متوسط (6 أشهر)</option>
+          </select>
+        </td>
+        <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this, 'proposalsBody')">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function removeRow(btn, tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      if (tbody.rows.length > 1) {
+        btn.closest('tr').remove();
+      }
+    }
+
+    function resetForm() {
+      if (confirm('هل أنت متأكد من مسح جميع الحقول؟')) {
+        document.getElementById('profilesForm').reset();
+        document.getElementById('managerName').value = 'أصيل الزوي';
+        document.getElementById('assessmentDate').valueAsDate = new Date();
+        document.getElementById('statusBanner').className = 'status-banner';
+      }
+    }
+
+    function collectData() {
+      const form = document.getElementById('profilesForm');
+      const getVal = id => (document.getElementById(id)?.value || '').trim();
+
+      const evalLabels = [
+        'الرسومات الهندسية والكتالوجات الفنية',
+        'توافر وجاهزية القوالب (الاسطمبات)',
+        'تجانس السماكات والأوزان والمواصفات',
+        'توافق الإكسسوارات والملحقات',
+        'جودة المعالجة السطحية',
+        'اختبارات العزل وشهادات الجودة',
+        'تنافسية الأسعار ومواءمة السوق'
+      ];
+      const evaluation = evalLabels.map((label, i) => ({
+        item: label,
+        code: form.querySelector(`select[name="eval_code_${i+1}"]`)?.value || '',
+        note: form.querySelector(`input[name="eval_note_${i+1}"]`)?.value.trim() || ''
+      }));
+
+      const problems = [...document.querySelectorAll('#problemsBody tr')].map(tr => ({
+        system: tr.querySelector('[name="prob_system"]').value.trim(),
+        description: tr.querySelector('[name="prob_desc"]').value.trim(),
+        category: tr.querySelector('[name="prob_cat"]').value,
+        impact: tr.querySelector('[name="prob_impact"]').value,
+        effect: tr.querySelector('[name="prob_effect"]').value.trim()
+      })).filter(p => p.system || p.description || p.effect);
+
+      const proposals = [...document.querySelectorAll('#proposalsBody tr')].map(tr => ({
+        title: tr.querySelector('[name="prop_title"]').value.trim(),
+        reason: tr.querySelector('[name="prop_reason"]').value.trim(),
+        requirements: tr.querySelector('[name="prop_reqs"]').value.trim(),
+        priority: tr.querySelector('[name="prop_priority"]').value
+      })).filter(p => p.title || p.reason || p.requirements);
+
+      return {
+        docCode: 'SEC/ALF/2026',
+        departmentName: 'تطوير قطاعات الألومنيوم',
+        recipientEmail: DIRECT_EMAIL,
+        managerName: getVal('managerName') || 'أصيل الزوي',
+        assessmentDate: getVal('assessmentDate'),
+        quarter: getVal('quarter'),
+        evaluation,
+        problems,
+        proposals,
+        marketingChannels: [...form.querySelectorAll('input[name="marketingChannels"]:checked')].map(el => el.value),
+        marketingMechanism: form.querySelector('input[name="marketingMechanism"]:checked')?.value || '',
+        marketingLead: getVal('marketingLead'),
+        preLaunchStep: getVal('preLaunchStep'),
+        marketingFeedback: getVal('marketingFeedback'),
+        partnerDepts: getVal('partnerDepts'),
+        topDecisions: getVal('topDecisions'),
+        submittedAt: new Date().toISOString()
+      };
+    }
+
+    async function submitForm() {
+      const manager = document.getElementById('managerName').value.trim();
+      const dateVal = document.getElementById('assessmentDate').value;
+      if (!manager || !dateVal) {
+        showStatus('يرجى إدخال اسم مسؤول تطوير القطاعات وتاريخ التقييم قبل الإرسال.', 'error');
+        return;
+      }
+
+      const sheetUrl = DIRECT_SHEET_URL;
+
+      const payload = collectData();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري الإرسال...';
+
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showStatus('تم إرسال تقييم تطوير قطاعات الألومنيوم بنجاح إلى Google Sheets والبريد الإلكتروني المسجل.', 'success');
+      } catch (err) {
+        showStatus('حدث خطأ أثناء الإرسال. يرجى التحقق من الرابط والاتصال بالإنترنت.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📤 إرسال التقييم';
+      }
+    }
+  </script>
+</body>
+</html>
